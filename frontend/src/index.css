@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand-50: #eef2ff;
+  --color-brand-100: #e0e7ff;
+  --color-brand-200: #c7d2fe;
+  --color-brand-300: #a5b4fc;
+  --color-brand-400: #818cf8;
+  --color-brand-500: #6366f1;
+  --color-brand-600: #4f46e5;
+  --color-brand-700: #4338ca;
+  --color-brand-800: #3730a3;
+  --color-brand-900: #312e81;
+
+  --color-accent-cyan: #22d3ee;
+  --color-accent-violet: #a78bfa;
+  --color-accent-emerald: #34d399;
+  --color-accent-amber: #fbbf24;
+  --color-accent-rose: #fb7185;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans antialiased bg-slate-50 text-slate-900;
+  }
+
+  .dark body {
+    @apply bg-slate-950 text-white;
+  }
+}
+
+@layer utilities {
+
+  /* Glass Effect */
+  .glass {
+    @apply border border-white/20
+           bg-white/70
+           backdrop-blur-xl
+           shadow-xl
+           dark:bg-slate-900/60
+           dark:border-white/10;
+  }
+
+  /* Glass Card */
+  .glass-card {
+    @apply border border-white/20
+           bg-white/70
+           backdrop-blur-xl
+           shadow-xl
+           rounded-2xl
+           p-6
+           dark:bg-slate-900/60
+           dark:border-white/10;
+  }
+
+  /* Gradient Text */
+  .gradient-text {
+    @apply bg-gradient-to-r
+           from-brand-500
+           via-accent-violet
+           to-accent-cyan
+           bg-clip-text
+           text-transparent;
+  }
+
+  /* Gradient Border */
+  .gradient-border {
+    background:
+      linear-gradient(var(--tw-gradient-stops)) border-box,
+      linear-gradient(white, white) padding-box;
+  }
+
+  /* Hide Scrollbar */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
